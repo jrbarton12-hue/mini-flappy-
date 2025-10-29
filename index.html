@@ -1,0 +1,73 @@
+ !DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mini Flappy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: #0e0f19;
+      font-family: system-ui, sans-serif;
+      color: #e8e8e8;
+    }
+    .wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 14px;
+    }
+    canvas {
+      background: linear-gradient(#5ec8ff, #9be3ff);
+      border: 2px solid #222;
+      border-radius: 8px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+    }
+    .hud {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+    .btn {
+      background: #2a2d3a;
+      color: #fff;
+      border: 1px solid #3b3f52;
+      border-radius: 6px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #3b3f52;
+    }
+    .note {
+      opacity: 0.85;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Mini Flappy</h1>
+    <div class="hud">
+      <div><strong>Score:</strong> <span id="score">0</span></div>
+      <button id="startBtn" class="btn">Start / Restart</button>
+      <div class="note">Press Space or Click/Tap to flap</div>
+    </div>
+    <canvas id="game" width="420" height="560" aria-label="Game canvas"></canvas>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('game');
+    const ctx = canvas.getContext('2d');
+    const startBtn = document.getElementById('startBtn');
+    const scoreEl = document.getElementById('score');
+
+    const GRAVITY = 0.45;
+    const FLAP = -8.5;
+    const PIPE_SPEED = 2.8;
+    const PIPE_GAP_MIN = 130;
+    const PIPE_GAP_MAX = 180;
+    const PIPE_WIDTH = 60;
+    const PIPE_SPACING = 
